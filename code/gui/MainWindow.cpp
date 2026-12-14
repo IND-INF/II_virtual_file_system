@@ -58,8 +58,7 @@ bool MainWindow::create(int nCmdShow) {
     return true;
 }
 
-LRESULT CALLBACK MainWindow::wndProcStatic(HWND hwnd, UINT msg,
-                                            WPARAM wParam, LPARAM lParam) {
+LRESULT CALLBACK MainWindow::wndProcStatic(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     if (msg == WM_NCCREATE) {
         auto* cs = reinterpret_cast<CREATESTRUCTW*>(lParam);
         SetWindowLongPtrW(hwnd, GWLP_USERDATA,
