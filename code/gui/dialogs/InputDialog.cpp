@@ -50,7 +50,7 @@ LRESULT CALLBACK dlgProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         }
         case WM_COMMAND: {
             const int id = LOWORD(wParam);
-            if (id == 1) {                          // OK
+            if (id == 1) {
                 wchar_t buf[512] = L"";
                 GetWindowTextW(ctx->hEdit, buf, 512);
                 *(ctx->out) = buf;
