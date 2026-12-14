@@ -63,8 +63,7 @@ LRESULT CALLBACK MainWindow::wndProcStatic(HWND hwnd, UINT msg, WPARAM wParam, L
         auto* cs = reinterpret_cast<CREATESTRUCTW*>(lParam);
         SetWindowLongPtrW(hwnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(cs->lpCreateParams));
     }
-    auto* self = reinterpret_cast<MainWindow*>(
-        GetWindowLongPtrW(hwnd, GWLP_USERDATA));
+    auto* self = reinterpret_cast<MainWindow*>(GetWindowLongPtrW(hwnd, GWLP_USERDATA));
     if (self) {
         self->hwnd_ = hwnd;
         return self->wndProc(msg, wParam, lParam);
